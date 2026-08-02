@@ -54,17 +54,6 @@ section{padding:80px 24px;max-width:1100px;margin:0 auto;position:relative}
 .flip-front .card-title{font-family:'Caveat',cursive;font-size:1.3rem;font-weight:700;color:#fff}
 .flip-back{background:linear-gradient(135deg,var(--coral),var(--pink));transform:rotateY(180deg);border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,0.1)}
 .flip-back p{font-family:'Caveat',cursive;font-size:1.1rem;color:#fff;font-weight:600}
-#timeline{background:var(--cream);padding:60px 24px}
-.timeline-container{position:relative;max-width:700px;margin:0 auto}
-.timeline-container::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;background:linear-gradient(var(--yellow),var(--coral));transform:translateX(-50%);border-radius:10px}
-.timeline-item{display:flex;justify-content:flex-end;padding-right:calc(50% + 40px);margin-bottom:40px;position:relative;opacity:0;transform:translateX(-30px);transition:all 0.6s}
-.timeline-item:nth-child(even){justify-content:flex-start;padding-right:0;padding-left:calc(50% + 40px);transform:translateX(30px)}
-.timeline-item.visible{opacity:1;transform:translateX(0)}
-.timeline-dot{position:absolute;left:50%;top:16px;width:20px;height:20px;background:var(--coral);border-radius:50%;transform:translateX(-50%);border:4px solid #fff;box-shadow:0 0 0 4px var(--yellow);z-index:1}
-.timeline-content{background:#fff;border-radius:20px;padding:16px 20px;box-shadow:0 4px 20px rgba(0,0,0,0.08);border-left:4px solid var(--yellow);max-width:260px}
-.timeline-item:nth-child(even) .timeline-content{border-left:none;border-right:4px solid var(--coral)}
-.timeline-year{font-family:'Caveat',cursive;font-size:1rem;color:var(--orange);font-weight:700}
-.timeline-text{font-family:'Caveat',cursive;font-size:1.2rem;color:#555;margin-top:4px}
 #fortune{padding:60px 24px;text-align:center}
 .gumball-machine{display:inline-flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform 0.3s}
 .gumball-machine:hover{transform:scale(1.05)}
@@ -138,10 +127,6 @@ body.wobble *{animation:wobbleAll 0.5s ease-in-out!important}
 .float-heart{position:absolute;bottom:0;font-size:2rem;animation:floatUp 3s ease-out forwards}
 @keyframes floatUp{0%{transform:translateY(0) scale(0);opacity:1}100%{transform:translateY(-100vh) scale(1.5);opacity:0}}
 @media(max-width:600px){
-  .timeline-container::before{left:20px}
-  .timeline-item,.timeline-item:nth-child(even){padding:0 0 0 50px;justify-content:flex-start}
-  .timeline-item:nth-child(even) .timeline-content{border-right:none;border-left:4px solid var(--coral)}
-  .timeline-dot{left:20px}
   .bingo-cell{font-size:0.55rem}
   .bingo-letter{font-size:1rem}
 }
@@ -175,7 +160,7 @@ body.wobble *{animation:wobbleAll 0.5s ease-in-out!important}
   <div class="hero-deco" style="top:40%;left:2%;animation-duration:6.5s">🎀</div>
   <div class="hero-deco" style="top:35%;right:3%;animation-duration:5.5s">📷</div>
   <h1 class="hero-title" id="hero-title">Happy Friendship Day,<br>Best Homegirl 💛✨</h1>
-  <p class="hero-subtitle">Out of the 8 billion NPCs, somehow you became my favorite playable character.</p>
+  <p class="hero-subtitle">Not just my best friend — you're the big sister the universe forgot to assign me officially. 💛</p>
   <button class="btn-main" id="hero-btn">Open Your Friendship DLC 🎮</button>
   <div style="margin-top:40px;font-size:2rem;animation:floatSticker 4s ease-in-out infinite">💛🫶💛</div>
 </section>
@@ -194,14 +179,6 @@ body.wobble *{animation:wobbleAll 0.5s ease-in-out!important}
   <p class="section-subtitle">Collectible cards — click to flip!</p>
   <div class="washi-divider"></div>
   <div class="cards-grid" id="cards-grid"></div>
-</section>
-
-<!-- TIMELINE -->
-<section id="timeline">
-  <h2 class="section-title">📖 Our Lore</h2>
-  <p class="section-subtitle">A legendary origin story</p>
-  <div class="washi-divider"></div>
-  <div class="timeline-container" id="timeline-container"></div>
 </section>
 
 <!-- FORTUNE -->
@@ -282,12 +259,13 @@ body.wobble *{animation:wobbleAll 0.5s ease-in-out!important}
   <h2 class="section-title" style="color:#fff;font-size:clamp(2rem,6vw,4rem)">💛 Happy Friendship Day 💛</h2>
   <div class="washi-divider" style="background:linear-gradient(90deg,#fff,rgba(255,255,255,0.5))"></div>
   <div class="finale-msg reveal">
-    Happy Friendship Day to the absolute best homegirl.<br><br>
-    Thank you for every laugh, every random conversation, every chaotic adventure,
-    and every moment that somehow became a core memory.<br><br>
-    Life would've been way less colorful without you.<br><br>
-    Here's to many more years of being completely ridiculous together.<br><br>
-    Stay awesome. Stay weird. Stay my favorite person. 💛
+    Happy Friendship Day to the absolute best homegirl — and my favorite didi. 💛<br><br>
+    You've always been more than just a friend. You showed up like the elder sister I never had —
+    looking out for me, keeping me grounded, and still being completely unhinged with me when it counts.<br><br>
+    Thank you for every laugh, every honest conversation, every reality check,
+    and every chaotic adventure that somehow became a core memory.<br><br>
+    Life would've been way less colorful — and honestly way less safe — without you in it.<br><br>
+    Stay awesome. Stay weird. Stay my favorite person and my honorary didi. 💛
   </div>
   <br><br>
   <button class="btn-hug reveal" id="hug-btn">One More Hug 🫂</button>
@@ -295,12 +273,11 @@ body.wobble *{animation:wobbleAll 0.5s ease-in-out!important}
 </section>
 
 <script>
-const FORTUNES=["You're legally required to stay my best homegirl forever.","Today's friendship forecast: 100% chaotic, 0% boring.","Congratulations. You survived another year of my nonsense.","Lifetime premium friendship subscription: RENEWED ✅","Warning: Side effects of our friendship include uncontrollable laughter.","The stars say you're stuck with me. The stars are right.","Breaking news: Scientists confirm you're literally the best.","Your vibe? Immaculate. Your taste in friends? Excellent.","Fortune says: More chaos, more memories, more us.","Official decree: You are the CEO of being amazing.","Prediction: You'll think of me randomly and smile. Constantly.","The universe specifically placed you in my life. On purpose.","Today's lucky number: the year we became besties.","Certified fact: You make everything at least 300% more fun.","Plot twist: You're actually the main character. I'm your hype person.","Alert: Your friendship is a limited edition collectible. Very rare.","Daily horoscope: Stop being so awesome. Just kidding, never stop.","Mystery box contains: 1x best homegirl, priceless, non-refundable.","You are the lofi music to my late night thoughts.","Your laugh is literally my favorite sound in the world.","Official status: Irreplaceable. Try again never.","The vending machine of life gave me you. I'm never complaining.","Error 404: A better friend was not found.","System message: Your kindness has been downloaded and saved forever.","Congratulations! You've unlocked: Most Treasured Human™","Your chaos energy perfectly balances my... also chaos energy.","Science fact: The world is measurably better because you're in it.","Plot armor: maximum. You're going nowhere without my permission.","Achievement unlocked: Survived another year of mutual madness.","Pro tip: Keep being you. The world needs exactly that."];
-const COMPLIMENTS=["You make bad days feel tiny.","You're literally sunshine with WiFi.","World's Best Homegirl™ — certified.","Peak human. No notes.","My favorite notification is anything from you.","My emotional support idiot. 💛","You're cooler than free food.","The serotonin to my dopamine.","You have main character energy 24/7.","Genuinely better than most people combined.","You are a rare limited edition collectible.","The reason my screen time is too high. Worth it.","Scientifically proven to improve any situation.","You radiate 'everything will be okay' energy.","Chaos wrapped in kindness wrapped in chaos.","You are the plot twist that made life interesting.","Your brain has no bad ideas. Only chaotic good ones.","Officially too good for this world. And yet. Still here.","You make the group chat actually worth checking.","Somewhere between hilarious and impossibly sweet."];
-const CARDS=[{icon:"🗣️",title:"Certified Yap Partner™",back:"Hours of talking about nothing and everything. Unmatched."},{icon:"🧠",title:"Therapist Without Degree",back:"No license, all wisdom, zero co-pay. Absolutely elite."},{icon:"📱",title:"Meme Supplier",back:"Curated, fresh, always relevant. 10/10 feed quality."},{icon:"🥊",title:"Professional Bully (Affectionate)",back:"The roasts come from love. Mostly."},{icon:"🫂",title:"Human Comfort Blanket",back:"Somehow just being around you fixes things."},{icon:"💥",title:"Walking Chaos Generator",back:"Every plan becomes an adventure with you involved."},{icon:"😌",title:'CEO of "It\'s Fine"',back:"Panic? Never heard of her. (We panic together.)"},{icon:"🏆",title:"Keeper of Dumb Memories",back:"You remember everything embarrassing about me. A gift."},{icon:"🌙",title:"3AM Emergency Contact",back:"Available, non-judgmental, always has snacks somehow."},{icon:"✨",title:"Hype Person Supreme",back:"You cheer for me louder than I cheer for myself."}];
-const TIMELINE=[{emoji:"👀",text:"First Conversation",detail:"It started with one message and somehow never ended."},{emoji:"😂",text:"First Inside Joke",detail:"Still funny. Will always be funny. No context needed."},{emoji:"🤡",text:"Peak Stupidity Achieved",detail:"We hit a new low together. Made it iconic."},{emoji:"🫶",text:"Emotional Support Unlocked",detail:"Realized this person would literally catch me if I fell."},{emoji:"📲",text:"Countless Memes Exchanged",detail:"Our entire communication is now 40% memes, 60% lore."},{emoji:"💛",text:"Official Best Homegirl Status",detail:"Confirmed. Sealed. Notarized. Non-negotiable."}];
+const FORTUNES=["You're legally required to stay my person forever.","Today's friendship forecast: 100% chaotic, 0% boring.","Congratulations. You survived another year of my nonsense.","Lifetime premium friendship subscription: RENEWED ✅","Warning: Side effects of our bond include uncontrollable laughter.","The stars say you're stuck with me. The stars are correct.","Breaking news: Scientists confirm you're literally the best.","Your vibe? Immaculate. Your taste in people? Excellent.","Fortune says: More chaos, more memories, more us.","Official decree: You are the CEO of being amazing.","Prediction: You'll think of me randomly and smile. Always.","The universe gave me a best friend AND a big sister in one. Lucky me.","Certified fact: You make everything at least 300% more fun.","Plot twist: You're actually the main character. I'm your hype person.","Alert: Your presence is a limited edition collectible. Very rare.","Daily horoscope: Stop being so awesome. Just kidding, never stop.","Mystery box contains: 1x best homegirl + 1x big sis, priceless, non-refundable.","You are the lofi music to my late night thoughts.","Your laugh is literally my favorite sound in the world.","Official status: Irreplaceable. Try again never.","The vending machine of life gave me you. I will never complain.","Error 404: A better person was not found.","System message: Your kindness has been downloaded and saved forever.","Congratulations! You've unlocked: Most Treasured Human™","You give big sister advice but best friend energy. Rare combo. Elite tier.","Science fact: The world is measurably better because you're in it.","Plot armor: maximum. You're going nowhere without my permission.","Achievement unlocked: Mutual madness, maximum memories.","Pro tip: Keep being you. The world needs exactly that.","You have the protective instincts of a didi and the chaos of a bestie. Perfect."];
+const COMPLIMENTS=["You make bad days feel tiny.","You're literally sunshine with WiFi.","World's Best Homegirl™ AND Didi™ — certified.","Peak human. No notes.","My favorite notification is anything from you.","My emotional support big sister. 💛","You're cooler than free food.","The serotonin to my dopamine.","You have main character energy 24/7.","Genuinely better than most people combined.","You are a rare limited edition collectible.","You give advice like a didi and roast me like a bestie. Balance.","Scientifically proven to improve any situation.","You radiate 'everything will be okay' energy.","Chaos wrapped in kindness wrapped in chaos.","You are the plot twist that made life interesting.","You somehow know when to be the elder sister and when to be unhinged. Talent.","Officially too good for this world. And yet. Still here.","You make the group chat actually worth checking.","Somewhere between hilarious and impossibly caring."];
+const CARDS=[{icon:"👩‍👧",title:"Big Sister Energy™",back:"Not by blood, but by choice. The elder sister I always needed."},{icon:"🗣️",title:"Certified Yap Partner™",back:"Hours of talking about nothing and everything. Unmatched."},{icon:"🧠",title:"Therapist Without Degree",back:"No license, all wisdom, zero co-pay. Absolutely elite."},{icon:"📱",title:"Meme Supplier",back:"Curated, fresh, always relevant. 10/10 feed quality."},{icon:"🥊",title:"Professional Bully (Affectionate)",back:"The roasts come from love. 100% love. Mostly."},{icon:"🫂",title:"Human Comfort Blanket",back:"Somehow just being around you makes everything okay."},{icon:"💥",title:"Walking Chaos Generator",back:"Every plan becomes an adventure with you involved."},{icon:"🌙",title:"3AM Emergency Contact",back:"Always picks up. Never judges. Gives the best advice."},{icon:"🏆",title:"Keeper of Dumb Memories",back:"You remember everything embarrassing about me. A gift."},{icon:"✨",title:"Hype Person Supreme",back:"You cheer for me louder than I ever cheer for myself."}];
 const BINGO_SQUARES=["Sent reels at 3AM","Said 'I'm outside'","Forgot what we were talking about","Roasted each other","Overshared everything","Random food plans","Emotional support mode","'Bro listen—'","Sent voice notes 10min long","Laughed till we cried","FREE","Cancelled plans, no guilt","Shared a playlist","Called instead of texted","Said 'same' simultaneously","Ugly cried together","Argued about nothing","Road trip energy","Stayed up way too late","'Don't tell anyone but—'","Unhinged food combos","Silent but comfortable","'You're literally me'","Defended each other","Core memory created"];
-const MEMORIES=["Thanks for never making life boring. Like ever.","Our conversations deserve their own Netflix series. No cap.","Every stupid memory somehow became iconic because of you.","Thanks for existing. Genuinely. What would I do without you.","The way you just get it every time. Priceless.","We have enough inside jokes to write a whole book.","You make the most mundane things feel like adventures.","I keep all our unhinged conversations saved forever.","The random 2AM check-ins hit different. Thank you.","You somehow make everything feel lighter."];
+const MEMORIES=["Thanks for never making life boring. Like ever.","You've always felt more like a big sister than just a friend.","Every stupid memory somehow became iconic because of you.","Thanks for existing. Genuinely. What would I do without you.","The way you just get it every time — that's big sister energy.","You give the best advice. Like, actually the best.","You make the most mundane things feel like adventures.","I keep all our unhinged conversations saved forever.","The way you look out for me like a didi means everything.","You somehow make everything feel lighter just by being you."];
 const STATS=[{label:"Happiness Generated",value:"999%",bar:99},{label:"Bad Decisions Together",value:"100%",bar:100},{label:"Shared Braincells",value:"0.5",bar:5},{label:"Random Laughs",value:"∞",bar:100},{label:"Emotional Support",value:"Always Online",bar:100},{label:"Chaos Level",value:"MAXIMUM",bar:100},{label:"Memories Made",value:"Uncountable",bar:95},{label:"Memes Exchanged",value:"10,000+",bar:88}];
 
 // CURSOR
@@ -341,10 +318,6 @@ STATS.forEach((s,i)=>{const d=document.createElement('div');d.className='stat-ca
 // FLIP CARDS
 const cg=document.getElementById('cards-grid');
 CARDS.forEach(c=>{const card=document.createElement('div');card.className='flip-card';card.innerHTML=`<div class="flip-inner"><div class="flip-front"><div class="card-icon">${c.icon}</div><div class="card-title">${c.title}</div></div><div class="flip-back"><p>${c.back}</p></div></div>`;card.addEventListener('click',()=>card.classList.toggle('flipped'));cg.appendChild(card);});
-
-// TIMELINE
-const tc=document.getElementById('timeline-container');
-TIMELINE.forEach(item=>{const div=document.createElement('div');div.className='timeline-item';div.innerHTML=`<div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-year">${item.emoji}</div><div class="timeline-text">${item.text}</div><div style="font-size:0.9rem;color:#aaa;margin-top:4px;font-family:Nunito">${item.detail}</div></div>`;tc.appendChild(div);});
 
 // FORTUNE
 document.getElementById('shake-btn').addEventListener('click',()=>{
@@ -412,11 +385,8 @@ document.getElementById('hug-btn').addEventListener('click',()=>{spawnConfetti(1
 
 // SCROLL REVEAL
 const revealEls=document.querySelectorAll('.reveal');
-const tItems=document.querySelectorAll('.timeline-item');
 const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
 revealEls.forEach(el=>io.observe(el));
-const tio=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');tio.unobserve(e.target);}});},{threshold:0.2});
-tItems.forEach(el=>tio.observe(el));
 </script>
 </body>
 </html>
